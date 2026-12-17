@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <title>Imperfect, Yet Together</title>
+  </head>
+
+  <body data-theme="dark">
+    <main>
+
+      <!-- interface controls -->
+      <button
+        id="info-toggle"
+        class="interface-button"
+        type="button"
+        aria-label="Open project information"
+        aria-controls="info-section"
+        aria-expanded="false"
+      >
+        i
+      </button>
+
+      <button
+        id="theme-toggle"
+        class="interface-button theme-toggle"
+        type="button"
+        aria-label="Switch to light theme"
+      >
+        <span class="theme-icon" aria-hidden="true">
+          <!-- moon icon (dark mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.3 3a9 9 0 1 0 8.7 11.57 7.5 7.5 0 0 1-8.7-11.57Z" />
+          </svg>
+          <!-- sun icon (light mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+            <line x1="12" y1="2.5" x2="12" y2="5" />
+            <line x1="12" y1="19" x2="12" y2="21.5" />
+            <line x1="2.5" y1="12" x2="5" y2="12" />
+            <line x1="19" y1="12" x2="21.5" y2="12" />
+            <line x1="5.28" y1="5.28" x2="7.05" y2="7.05" />
+            <line x1="16.95" y1="16.95" x2="18.72" y2="18.72" />
+            <line x1="18.72" y1="5.28" x2="16.95" y2="7.05" />
+            <line x1="7.05" y1="16.95" x2="5.28" y2="18.72" />
+          </svg>
+        </span>
+        <span class="theme-knob" aria-hidden="true"></span>
+      </button>
+
+      <!-- starting screen overlay -->
+      <div id="start-screen" role="dialog" aria-label="Start screen">
+        <div class="start-screen-inner">
+          <h1 class="start-title">Imperfect, Yet Together</h1>
+          <button
+            id="start-button"
+            class="start-button"
+            type="button"
+            aria-label="Start artwork"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- info backdrop -->
+      <button
+        id="info-backdrop"
+        type="button"
+        aria-label="Close project information"
+        tabindex="-1"
+      ></button>
+
+      <!-- info panel -->
+      <aside
+        id="info-section"
+        aria-hidden="true"
+        inert
+      >
+        <div class="info-panel-header">
+          <p class="section-label">PROJECT DETAILS</p>
+
+          <button
+            id="info-close"
+            class="close-button"
+            type="button"
+            aria-label="Close project information"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="info-content">
+
+          <p class="section-label">SDG 10 — REDUCED INEQUALITIES</p>
+
+          <h1>Project Information</h1>
+
+          <h2>Student Information</h2>
+
+          <p><strong>Name:</strong> Tran Ngoc Yen Nhi</p>
+
+          <p><strong>Group name:</strong> UNA ULA</p>
+
+          <p><strong>Group members:</strong></p>
+
+          <p>
+            Tran Quynh Chi - s4075373<br>
+            Tran Ngoc Yen Nhi - s4073987<br>
+            Le Hai Anh - s4071872
+          </p>
+
+          <h2>Course Information</h2>
+
+          <p>
+            <strong>Course:</strong> COMM2754 - Digital Media Specialisation 1 - Semester C, 2026
+          </p>
+
+          <p>
+            <strong>Affiliation:</strong> RMIT University Vietnam, Saigon South Campus, School of Communication and Design, Digital Media Program
+          </p>
+
+          <p><strong>Current date:</strong> December 18, 2026</p>
+
+          <h2>SDG 10 — Reduced Inequalities</h2>
+
+          <p>
+            Reduced Inequalities within and among countries.
+          </p>
+
+          <h2>Quote</h2>
+
+          <blockquote>
+            “For us to uphold the basic promise of the Agenda – to leave no one behind – we must reach those furthest behind first”
+          </blockquote>
+
+          <p class="quote-author">— Jan Eliasson (United Nations 2016)</p>
+
+          <h2>About the Project</h2>
+
+          <p>
+            Jan Eliasson’s quote directly addresses inequality and emphasizes the importance of leaving no one behind, especially those facing the greatest disadvantages. Equality means having equal opportunities, being included in social and economic life, and having access to resources, which are still lacking in many communities. This is relevant to SDG 10, as it aims to support disadvantaged groups in society, bring people closer together, and reduce inequality. Inequality can exist anywhere and affect anyone, regardless of race, ethnicity, or background. In order to take action against this issue, people must first acknowledge and understand these situations, prioritize those who need support the most, and bring opportunities closer to them. Individuals need to start with themselves by spreading awareness, offering a helping hand, and actively seeking information about social issues. Treat others with dignity and respect, and be willing to change your mindset. Only then can we, as a community, work together to support others and take bigger actions, such as organizing events, providing community facilities, and more. Inequality can start with the smallest and can be changed with the smallest action, be the change today.
+          </p>
+
+        </div>
+      </aside>
+
+      <!-- artwork display section -->
+      <section id="artwork-section">
+        <div id="canvas-container">
+          <!-- p5.js canvas will be placed here -->
+        </div>
+      </section>
+
+    </main>
+
+    <script src="sketch.js"></script>
+
+  </body>
+</html>
